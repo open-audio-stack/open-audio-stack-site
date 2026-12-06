@@ -44,7 +44,7 @@ const Details = ({ form, pkgTypes, setForm, version, setVersion }: DetailsProps)
     const result = PackageVersionValidator.safeParse(data);
     if (!result.success) {
       const fieldErrors: Record<string, string> = {};
-      result.error.errors.forEach(e => {
+      result.error.issues.forEach(e => {
         if (e.path[0]) fieldErrors[e.path[0] as string] = e.message;
       });
       setErrors(fieldErrors);

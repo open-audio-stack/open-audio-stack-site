@@ -141,7 +141,7 @@ const Files = ({ form, pkgFormats, setForm }: FilesProps) => {
     if (!result.success) {
       const fieldErrors: FilesError = { files: [] };
       if (!fieldErrors.files![index]) fieldErrors.files![index] = {};
-      result.error.errors.forEach(e => {
+      result.error.issues.forEach(e => {
         if (e.path[0]) fieldErrors.files![index][e.path[0] as keyof PackageFile] = e.message;
       });
       setErrors(fieldErrors);
