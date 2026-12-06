@@ -84,14 +84,10 @@ const Editor = ({ form, pkgType, setForm, version }: EditorProps) => {
 
   // Only surface errors/recommendations once the user has actually changed a value,
   // rather than immediately flooding a freshly loaded (or blank) form with warnings.
-  // Loading a different template/version resets the baseline to compare against.
-  const baselineRef = useRef<string>(JSON.stringify(form));
-  const prevVersionRef = useRef(version);
-  if (prevVersionRef.current !== version) {
-    prevVersionRef.current = version;
-    baselineRef.current = JSON.stringify(form);
-  }
-  const touched = JSON.stringify(form) !== baselineRef.current;
+  // The page remounts the Editor (via `key`) each time a template is loaded, so the baseline is
+  // captured once per mount - no ref mutation during render, safe under concurrent rendering.
+  const [baseline] = useState<string>(() => JSON.stringify(form));
+  const touched = JSON.stringify(form) !== baseline;
 
   useEffect(() => {
     setYamlValue(packageJsToYaml(form));
