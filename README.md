@@ -5,7 +5,7 @@
 </h1>
 <p>Audio registry specification and API with searchable list of packages</p>
   <p>
-    <a href="specification.md">Registry Specification</a>
+    <a href="https://github.com/open-audio-stack/open-audio-stack-registry/blob/main/specification.md">Registry Specification</a>
     ⦁︎
     <a href="https://open-audio-stack.github.io/open-audio-stack-registry">Registry API</a>
     ⦁︎
